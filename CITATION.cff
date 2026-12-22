@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this result or the programs, please cite them as below, together with Ju and Zhao (arXiv 2606.15173), who defined the cone and asked the question."
+type: article
+title: "Facets shared by the holographic entropy cone and the multi-entropy cone"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+date-released: 2026-12-22
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/arhancanli/quantavane-multi-entropy-facets"

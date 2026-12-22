@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\bell}{\mathrm{bell}}
+\title{Facets shared by the holographic entropy cone\\ and the multi-entropy cone}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, December 2026}
+\begin{document}
+\maketitle\sloppy
+
+\begin{abstract}
+The holographic entropy cone collects the linear inequalities obeyed by the entropies of states with a classical gravity dual. Ju and Zhao enlarged it to a multi-entropy cone, with one coordinate for every
+partition of the $n$ boundary regions (purifier included), given by minimal multiway cuts of graphs. For $n=3,4$ they found that every facet of the entropy cone is a sum of several facets of the larger cone.
+They conjectured that this is general: saturating an entropy facet should force further linear relations among the multi-entropies. We show that this loss of rank holds for $3\le n\le5$ and fails for every $n\ge6$.
+For $n=6$ exactly five of the eight classes of facets of the entropy cone, among them the cyclic five-party inequality, are also facets of the multi-entropy cone: the graphs that saturate them span a hyperplane,
+so no relation holds beyond the inequality itself. The proof for $n=6$ is a certificate of 201 small graphs for each class, checked in exact arithmetic. A lifting theorem, proved by hand, carries each of the
+five to all larger $n$. Formula (4.1) of Ju and Zhao, which writes an entropy facet as a positive combination of multi-entropy facets, is not contradicted: read literally it holds for every valid inequality.
+What fails is that more than one facet is needed.
+\end{abstract}
+
+\section{Introduction}
+\textbf{Two cones.} In holographic theories the entropy of a boundary region is the area of a minimal surface in the bulk. For static states this turns questions about entropies into questions about graphs: cut the bulk along the minimal surfaces, take the pieces as
+vertices and the areas as edge weights, and entropies become minimum cuts. The vectors of all entropies of $n$ regions that together form a pure state fill a polyhedral cone, the holographic entropy cone of Bao, Nezami, Ooguri, Stoica, Sully and Walter
+\cite{BNOSSW}. Its facets are the independent holographic entropy inequalities: subadditivity, monogamy of mutual information \cite{HHM}, and further ones from five parties on. The multi-entropy of Gadde, Krishna and Sharma \cite{GKS} extends the
+entropy to partitions into $q\ge2$ regions; its holographic dual is a minimal web, in the graph a minimal \emph{multiway} cut. Ju and Zhao \cite{JZ} add a coordinate for each partition into three or more blocks and obtain the
+holographic multi-entropy cone.
+
+\textbf{The question.} Ju and Zhao determine the new cone for $n=3$ and $n=4$ regions, where $n$ counts all regions, the purifier included. They find that subadditivity is a sum of facets of the new cone, and so is monogamy. In \cite[Section 4.1]{JZ} they ask whether the known
+facets of the entropy cone remain facets of the new cone or arise from more elementary multi-entropy inequalities, and conjecture the latter (HEC and HMEC are their names for the two cones): ``every HEC facet inequality should be obtained from a positive combination of HMEC facet inequalities''.
+They also phrase it as a loss of rank: on a facet of the entropy cone the multi-entropies should satisfy additional linear relations.
+
+\textbf{The answer.} The formula and its meaning have to be kept apart. As a formula, \cite[(4.1)]{JZ} is not contradicted here and cannot be: every inequality that is valid on a full-dimensional polyhedral cone is a nonnegative combination of its facet inequalities, by Farkas' lemma, and a facet
+inequality is such a combination with a single term. The content is that more than one facet is needed, equivalently that the face where the entropy inequality is saturated has codimension at least two. This loss of rank is what we decide. For three, four and five regions it is
+a theorem. From six regions on (five parties and a purifier) it fails: the cyclic five-party inequality of \cite{BNOSSW} and four others are facets of both cones. When one of them is saturated, the entropies and multi-entropies satisfy no linear relation other than
+the inequality itself; in particular all $171$ multi-entropies with three or more blocks remain linearly independent.
+
+\textbf{What is not claimed.} The statements are about the cone defined by graphs and minimal multiway cuts, as in \cite{JZ}, and not about multi-entropies of general quantum states. The second conjecture of \cite{JZ}, on balance, is not touched: the facets found here are superbalanced. For seven or more regions we do not
+know which other facets of the entropy cone are shared (Section \ref{open}).
+
+\section{Setting and results}
+Regions are labelled by $[n]=\{1,\dots,n\}$, the purifier included. $\Pi_n$ is the set of partitions of $[n]$ into at least two blocks, and $V_n=\R^{\Pi_n}$, of dimension $D_n=B_n-1$ with the Bell number $B_n$: $D_3=4$, $D_4=14$, $D_5=51$, $D_6=202$, $D_7=876$.
+For a finite graph $G$ with nonnegative edge weights and boundary vertices $[n]$, let $S_G(\pi)$ be the minimum weight of a multiway cut whose blocks induce $\pi$ on $[n]$. The coordinate of the partition with one block is read as $0$.
+The multi-entropy cone $C_n\subset V_n$ is the set of all vectors $S_G$. It is a rational polyhedral cone \cite{JZ}. Its image on the coordinates with two blocks is the entropy cone $H_n$ of $n-1$ parties and a purifier.
+An entropy inequality $e\ge0$ is a functional $e$ on $V_n$ that is zero on the coordinates with three or more blocks. It is \emph{superbalanced} if it vanishes on every Bell pair $\bell_{ij}$, the graph with one edge of weight $1$ between $i$ and $j$.
+For a surjection $p:[N]\to[n]$ the \emph{lift} of $e$ is $\tilde e(S)=e(S\circ p^{-1})$: each region is replaced by a group of regions.
+
+\begin{theorem}\label{main}
+(a) For $3\le n\le5$ no facet of $H_n$ is a facet of $C_n$.\\
+(b) For $n=6$ exactly five of the eight classes of facets of $H_6$ under permutations of the regions consist of facets of $C_6$. They are the classes of $I_1,\dots,I_5$ in Table \ref{tab}. The other three are subadditivity and the two classes of monogamy.\\
+(c) For every $N\ge6$ every lift of $I_1,\dots,I_5$ to $N$ regions is a facet of $H_N$ and of $C_N$.
+\end{theorem}
+For $n=2$ both cones are the same half-line, so $n\ge3$ is the range where the question makes sense.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}cl@{}}
+$I_1$&$ABC{+}ABD{+}ACE{+}BCD{+}BCE\;\ge\;A{+}BC{+}BD{+}CE{+}ABCD{+}ABCE$\\[2pt]
+$I_2$&$AD{+}BC{+}ABE{+}ACE{+}ADE{+}BDE{+}CDE$\\&$\qquad\ge\;A{+}B{+}C{+}D{+}AE{+}DE{+}BCE{+}ABDE{+}ACDE$\\[2pt]
+$I_3$&$2ABC{+}ABD{+}ABE{+}ACD{+}ADE{+}BCE{+}BDE$\\&$\qquad\ge\;AB{+}AC{+}AD{+}BC{+}BE{+}DE{+}ABCD{+}ABCE{+}ABDE$\\[2pt]
+$I_4$&$ABC{+}ABD{+}ABE{+}ACD{+}ACE{+}ADE{+}BCE{+}BDE{+}CDE$\\&$\qquad\ge\;AB{+}AC{+}AD{+}BE{+}CE{+}DE{+}BCD{+}ABCE{+}ABDE{+}ACDE$\\[2pt]
+$I_5$&$3ABC{+}3ABD{+}ABE{+}ACD{+}3ACE{+}ADE{+}BCD{+}BCE{+}BDE{+}CDE$\\&$\qquad\ge\;2AB{+}2AC{+}AD{+}AE{+}BC{+}2BD{+}2CE{+}DE{+}2ABCD{+}2ABCE{+}ABDE{+}ACDE$
+\end{tabular}
+\caption{The five shared facets for six regions $A,\dots,E$ and the purifier $O$. A word stands for the entropy of the region. They have $11$, $16$, $16$, $19$ and $22$ terms.
+Renaming $A,B,C,D,E,O$ to $O,A,B,E,C,D$ and replacing regions that contain $O$ by their complements turns $I_1$ into the cyclic inequality $\sum_iS(i,i{+}1,i{+}2)\ge\sum_iS(i,i{+}1)+S(ABCDE)$ of \cite{BNOSSW}.}\label{tab}
+\end{table}
+
+\section{Tools}
+\textbf{Sums.} Gluing two graphs at their boundary vertices adds their vectors, and scaling the weights scales the vector. So for a valid $e$ the set $T_e=\{S_G:e(S_G)=0\}$ of \emph{tight} vectors is a convex cone.
+
+\textbf{Merging.} Identifying boundary vertices of $G$ restricts $S_G$ to the partitions in which the merged labels lie in one block. So merging maps $C_N$ onto $C_n$ for $N\ge n$, and the linear span of $C_N$ onto that of $C_n$.
+
+\textbf{Facet criterion.} \emph{If $e$ is valid on $C_n$, positive on some graph, and $T_e$ contains $D_n-1$ linearly independent vectors, then $C_n$ is full-dimensional and $e$ is a facet of $C_n$. If $e$ is an entropy inequality, it is then a facet of $H_n$ too.}
+Indeed $T_e$ spans the hyperplane $\ker e$, and a graph with $e>0$ lies outside it. The projection to the two-block coordinates maps $\ker e$ onto the kernel of $e$ there, which gives the last statement.
+
+\begin{lemma}[absorption]\label{abs} Let $G$ be a graph on $[n]$ and $m=S_G(\{n\}\,|\,[n-1])$. Let $G^w$ be $G$ with the vertex $n$ turned into an internal vertex $h$ and a new boundary vertex $n$ joined to $h$ by one edge of weight $w\ge m$. Then $S_{G^w}=S_G$.\end{lemma}
+\begin{proof} The best cut of $G^w$ for $\pi$ with $h$ in the block of $n$ costs $S_G(\pi)$. Take a cut of $G^w$ for $\pi$ with $h$ in another block. Let $W\ni h$ be the side of $n$ in a minimum cut of $G$ of weight $m$; it contains no other boundary vertex. Move $W$ to the block of $n$.
+The edge from $h$ to $n$ is no longer cut, which saves $w$; edges inside $W$ are not cut; the edges that leave $W$ cost at most $m\le w$; the others are unchanged. So the cost does not increase, and now $h$ is in the block of $n$.\end{proof}
+
+\section{Three to five regions}\label{low}
+Part (a) is close to what Ju and Zhao found: the two decompositions below are theirs, and with the known list of facets of $H_5$ they also settle $n=5$.
+
+By (b), $C_6$ spans $V_6$. By merging, $C_n$ is full-dimensional for $n\le5$. On a full-dimensional cone the sum of two valid inequalities that are not proportional is not a facet.
+
+Let $A,B,C$ be the blocks of a partition of $[n]$. Put
+\[P=S(A)+S(B)-S(A{:}B{:}C),\qquad Q=2S(A{:}B{:}C)-S(A)-S(B)-S(C).\]
+$P\ge0$: superpose the minimal cuts of $A$ and $B$. $Q\ge0$: every edge in a three-way cut leaves exactly two of the three blocks. And $2P+Q=S(A)+S(B)-S(C)$. So subadditivity, for any grouping of the regions, is not a facet of $C_n$.
+
+Let $A,B,C,D$ be the blocks of a partition of $[n]$. The inequalities $F_{4.1}$ and $F_{4.3}$ of \cite{JZ}, found independently in \cite{BCKMR}, are
+\begin{align*}F_{4.1}&=S(A{:}B{:}C{:}D)+S(AD)-S(AD{:}B{:}C)-S(A{:}BC{:}D)\ge0,\\
+F_{4.3}&=-S(A{:}B{:}C{:}D)+S(AD{:}B{:}C)+S(A{:}BC{:}D)\\&\qquad+S(AB)+S(AC)-S(A)-S(B)-S(C)-S(D)\ge0.\end{align*}
+Both have multicontraction maps \cite{JZ}, with $8$ and $36$ cells; \texttt{small.py} finds them again and checks them on all pairs of cells. For the first one this can be seen by hand: let $W_A,\dots,W_D$ be a minimal four-way cut and $X$ a minimal cut for $AD$. The cuts
+\[(X\cup W_A\cup W_D,\;W_B\setminus X,\;W_C\setminus X)\quad\text{and}\quad(W_A\cap X,\;X^c\cup W_B\cup W_C,\;W_D\cap X)\]
+have the required boundaries, and a step between two of the eight cells $W_\bullet\cap X$, $W_\bullet\setminus X$ that changes only one of the two old cuts changes at most one of the two new ones. The sum $F_{4.1}+F_{4.3}$ is $S(AB)+S(AC)+S(AD)-S(A)-S(B)-S(C)-S(D)$, monogamy.
+So monogamy, for any grouping of the regions, is not a facet of $C_n$.
+
+For $3\le n\le5$ every facet of $H_n$ is subadditivity or monogamy for some grouping \cite{HHM,BNOSSW}. This proves (a), and the argument also excludes the three classes named last in (b).\qed
+
+\begin{remark} The loss of rank is easy to read off. If subadditivity is saturated then $P=Q=0$, two independent relations. If monogamy is saturated then $F_{4.1}=0$ for each of the pairings $AD|BC$, $AB|CD$, $AC|BD$, which makes four independent relations with monogamy itself.
+For $n=6$ the tight vectors have rank exactly $200=202-2$ for subadditivity and $198=202-4$ for both classes of monogamy; the programs reach these numbers, and the relations show that they cannot be larger.\end{remark}
+
+\section{Six regions}
+The list of the eight classes of facets of $H_6$ is due to Hern\'andez-Cuenca \cite{HC}; $I_1,\dots,I_5$ are the classes that are neither subadditivity nor monogamy. That the list is complete is needed for the words ``exactly five of the eight'' and for the last sentence of Section \ref{open}. It is not needed for the statement that
+$I_1,\dots,I_5$ are facets of $C_6$, nor for part (c).
+
+For each $k=1,\dots,5$ the file \texttt{cert\_k.json} lists $201=D_6-1$ graphs with at most two internal vertices and integer weights at most $6$. The program \texttt{verify.py} checks three things.
+
+\emph{(i) Validity.} Write $I_k$ as $\sum_l\alpha_lS(X_l)\ge\sum_r\beta_rS(Y_r)$ with $\alpha_l,\beta_r>0$ and regions $X_l,Y_r$ that do not contain the purifier. A region $Y_r$ with coefficient $2$ may be listed as two separate terms with coefficient $1$, whose values below may differ; we use this for $I_5$. The program finds or reads a map $f:\{0,1\}^L\to\{0,1\}^R$ such that
+\begin{itemize}\itemsep1pt
+\item for each of the six regions $i$, $f(x^i)=y^i$, where $x^i_l=1$ if $i\in X_l$ and $y^i_r=1$ if $i\in Y_r$, and $0$ otherwise (so the purifier has $x=0$, $y=0$);
+\item $\sum_r\beta_r|f(x)_r-f(x')_r|\le\alpha_l$ whenever $x$ and $x'$ differ in position $l$ only.
+\end{itemize}
+Such a contraction map proves the inequality \cite{BNOSSW}: given a graph, let $x^v_l=1$ if the vertex $v$ lies on the side of $X_l$ in a minimal cut for $X_l$. By the first condition $\{v:f(x^v)_r=1\}$ is a cut for $Y_r$, and by the second and the triangle inequality the total weight of these cuts, with coefficients $\beta_r$, is at most the left-hand side.
+
+\emph{(ii) Tightness.} $I_k$ holds with equality on each of the $201$ graphs, and strictly on one further graph. All multiway cuts are found by complete enumeration.
+
+\emph{(iii) Rank.} The $201$ integer vectors in $\mathbb Z^{202}$ are linearly independent modulo a prime, hence over $\mathbb Q$.
+
+By the facet criterion $I_k$ is a facet of $C_6$. The five classes are different, and different from subadditivity and monogamy, since the numbers of terms or the coefficients differ. Together with Section \ref{low} this proves (b).\qed
+
+\section{Lifting to more regions}
+\begin{theorem}\label{lift} Let $e$ be an entropy inequality that is a facet of $C_n$, superbalanced, with at least five nonzero coefficients. Then its lift $\tilde e$ to $n+1$ regions, obtained by splitting any one region in two, is a facet of $C_{n+1}$ and of $H_{n+1}$, and it is again superbalanced with the same number of nonzero coefficients.\end{theorem}
+\begin{proof} Call the split region $n$ and its two parts $n$ and $n+1$. For a graph $G'$ on $[n+1]$ let $pG'$ be the graph on $[n]$ with these two vertices identified. By merging, $\tilde e(S_{G'})=e(S_{pG'})\ge0$, with equality exactly if $pG'$ is tight, and $\tilde e$ is positive on some graph. Let $\varphi$ be a functional on $V_{n+1}$ that vanishes on all $\tilde e$-tight vectors.
+We show $\varphi\in\R\tilde e$. Then the tight vectors span $\ker\tilde e$, and the facet criterion applies.
+
+\emph{A generic tight graph.} A partition of $[n+1]$ that separates $n$ from $n+1$ has the form $\{B\cup n,\;B'\cup(n{+}1)\}\cup\rho$ with disjoint $B,B'\subset[n-1]$ and a partition $\rho$ of the remaining regions. Write $x_\pi$ for the coordinates of $V_n$ and put
+\[\delta_{B,B',\rho}=x_{\pi_1}-x_{\pi_2},\qquad \pi_1=\{B\cup n,\,B'\}\cup\rho,\quad \pi_2=\{B,\,B'\cup n\}\cup\rho,\]
+with empty blocks dropped. If $B=B'=\emptyset$ then $\delta=0$. Otherwise $\pi_1\ne\pi_2$, and the ordered pair $(\pi_1,\pi_2)$ determines $(B,B',\rho)$. So these $\delta$ are nonzero and pairwise different.
+For a partition $\rho=\{\rho_1,\rho_2,\dots\}$ of $[n-1]$ with at least two blocks, $1\in\rho_1$, put
+\[\eta_\rho=x_{\{n\},[n-1]}+x_{\{\rho_1\cup n,\rho_2,\dots\}}-x_{\{n\}\cup\rho}.\]
+The $\eta_\rho$ are nonzero, and $\eta_\rho-\eta_{\rho'}$ for $\rho\ne\rho'$ involves exactly four coordinates. So the functionals $\delta$, $\delta-\delta'$, $\eta_\rho$ and $\eta_\rho-\eta_{\rho'}$ are nonzero with at most four nonzero coefficients. None is proportional to $e$, so none vanishes on $\ker e$.
+The tight vectors form a convex cone that spans $\ker e$, and a convex cone is not contained in finitely many proper subspaces of its span. Hence there is one tight graph $G$ on $[n]$ on which none of these functionals vanishes. Let $\Omega$ be its total weight; all coordinates of $S_G$ lie between $0$ and $\Omega$.
+
+\emph{Step 1.} Turn the vertex $n$ of $G$ into an internal vertex $h$ and join it to new boundary vertices $n$ and $n+1$ by edges of weights $c+u$ and $c$, with $c=2\Omega+2$ and $|u|\le\Omega+1$. By Lemma \ref{abs} the merged graph has the vector $S_G$. So the new graph is tight for every $u$, and its coordinates with $n,n+1$ in one block
+do not depend on $u$. For a separating partition, $h$ lies in the block of $n$, at cost $c+S_G(\pi_1)$, or in that of $n+1$, at cost $c+u+S_G(\pi_2)$, or elsewhere, at cost at least $2c+u$, which is not better because $c+u\ge\Omega$. So the coordinate is
+\[c+S_G(\pi_2)+\min\bigl(\delta_{B,B',\rho}(S_G),\,u\bigr).\]
+Apply $\varphi$: a constant plus $\sum\varphi_\pi\min(\delta_\pi(S_G),u)$ is zero for $|u|\le\Omega+1$, and $|\delta_\pi(S_G)|\le\Omega$. So the change of slope at each value of $\delta$ is zero. The values for $(B,B')\ne(\emptyset,\emptyset)$ are nonzero and pairwise different, so $\varphi_\pi=0$ for these partitions, and
+$\sum_\rho\varphi_{\{n\},\{n+1\}\cup\rho}=0$, where $\rho$ runs over all partitions of $[n-1]$, the one with a single block included.
+
+\emph{Step 2.} Let $G_\beta$ be $G$ with an extra edge of weight $\beta>4\Omega$ between $1$ and $n$. It is tight because $e$ is superbalanced. Put $\sigma=S_{G_\beta}(\{n\}\,|\,[n-1])=S_G(\{n\}\,|\,[n-1])+\beta$. Turn $n$ into an internal vertex $h$ and join $h$ to $n$ and $n+1$ by edges of weights $\sigma-b$ and $b$, $0<b\le\sigma/2$. By Lemma \ref{abs} the
+merged graph has the vector $S_{G_\beta}$. So the graph is tight for every $b$, and its coordinates with $n,n+1$ in one block do not depend on $b$. Consider $\{n\},\{n{+}1\}\cup\rho$ where $\rho$ has at least two blocks. Then $h$ lies with $n$, at cost $b+\beta+S_G(\{n\}\cup\rho)$; or with $n+1$, which is not better; or with $\rho_1$, at cost
+$\sigma+S_G(\{\rho_1\cup n,\rho_2,\dots\})$; or with another $\rho_j$, at cost at least $\sigma+\beta$, which is not better than $\rho_1$ because $\beta>\Omega$. So the coordinate is
+\[\beta+S_G(\{n\}\cup\rho)+\min\bigl(b,\eta_\rho(S_G)\bigr).\]
+For the $\rho$ with a single block it is the constant $\sigma$. Moving the side of $n$ in a minimum cut to a block of its own shows $\eta_\rho(S_G)\ge0$, so it is positive, and $\eta_\rho(S_G)\le2\Omega<\sigma/2$. The numbers $\eta_\rho(S_G)$ are pairwise different. So the changes of slope in $b$ give $\varphi_{\{n\},\{n+1\}\cup\rho}=0$ for all $\rho$ with at least two blocks, and by the sum in Step 1 also
+for the $\rho$ with a single block.
+
+\emph{Step 3.} So $\varphi$ involves only partitions with $n,n+1$ in one block, and $\varphi(S_{G'})=\bar\varphi(S_{pG'})$ for a functional $\bar\varphi$ on $V_n$. Every tight $G$ on $[n]$ is $pG'$ for $G'=G$ with an isolated vertex $n+1$. So $\bar\varphi$ vanishes on $T_e$, which spans $\ker e$. Hence $\bar\varphi\in\R e$ and $\varphi\in\R\tilde e$.
+The number of coefficients does not change, and a Bell pair on $[n+1]$ merges to a Bell pair or to nothing, so $\tilde e$ is superbalanced.\end{proof}
+
+$I_1,\dots,I_5$ are superbalanced with at least $11$ coefficients. Every surjection $[N]\to[6]$ is a composition of splittings and relabellings, so Theorem \ref{main} (c) follows by induction.\qed
+
+\begin{remark} The proof uses superbalance only through $e(\bell_{1n})=0$: one region $i$ with $e(\bell_{in})=0$, where $n$ is the split region, is enough.\end{remark}
+
+\section{Programs}
+All programs use exact integers. \texttt{verify.py} needs only the Python standard library and shares no code with the search that produced the certificates. \texttt{independent\_check.py} was written separately, without the code or the graphs of the others: the inequalities are typed in again, the graphs are its own, and the cuts are computed by another method. It finds
+rank $201$ for all five classes, and $198$, $198$, $200$ for monogamy and subadditivity. \texttt{lift7.py} tests Theorem \ref{lift} from six to seven regions with the graphs of its proof only, the purifier being split: the rank is $875=D_7-1$ for all five classes. \texttt{small.py} reproduces the cones of \cite{JZ} for $n=3$ ($4$ facets, $4$ rays) and $n=4$ ($27$ facets, $49$ rays).
+
+\section{Earlier work and open questions}\label{open}
+\textbf{Credit.} The multi-entropy cone, its description by graphs, the multicontraction maps, the cones for $n=3,4$, the decompositions of Section \ref{low} and the question itself are due to Ju and Zhao \cite{JZ}.
+
+\textbf{Search.} We found no earlier answer. On 22 December 2026 we looked at the four papers that INSPIRE lists as citing \cite{JZ} (arXiv 2606.00210, 2606.20790, 2609.30754, 2610.11921) and at two later papers by the same authors and coauthors, on area-law divergences \cite{JC} and on R\'enyi multi-entropy of stabilizer states (arXiv:2610.26814); none treats the question answered here (the first of them proves $F_{4.1}$, $F_{4.3}$ and
+relates them to the cone). We searched INSPIRE by title and author, and one general web search. We did not read other papers on multi-entropy beyond their titles, and we did not look at talks, theses or papers that INSPIRE had not yet indexed. Ju and Zhao announce a systematic study of the conjecture, with Czech and Feng, that includes facets for more parties \cite[Section 4.1]{JZ}. We have not seen it, and it may contain results like ours.
+
+\textbf{Open.} For $N\ge7$ we do not know whether every facet of $H_N$ that is not subadditivity or monogamy for some grouping is a facet of $C_N$. $H_8$ has facets that are not superbalanced \cite{JC}, and for them the hypothesis of Theorem \ref{lift} fails. For $N\le6$ the answer is yes, by Theorem \ref{main} and the completeness of the lists of facets.
+
+\section*{Use of AI tools}
+AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{9}\itemsep0pt
+\bibitem{BCKMR} V.~Balasubramanian, W.~K.~L.~Chan, M.~J.~Kang, C.~Murdia, S.~F.~Ross, Constraints on four-party entanglement in holography, arXiv:2606.00210.
+\bibitem{BNOSSW} N.~Bao, S.~Nezami, H.~Ooguri, B.~Stoica, J.~Sully, M.~Walter, The holographic entropy cone, JHEP 09 (2015) 130, arXiv:1505.07839.
+\bibitem{GKS} A.~Gadde, V.~Krishna, T.~Sharma, A new multi-partite entanglement measure and its holographic dual, Phys.\ Rev.\ D 106 (2022) 126001, arXiv:2206.09723.
+\bibitem{HHM} P.~Hayden, M.~Headrick, A.~Maloney, Holographic mutual information is monogamous, Phys.\ Rev.\ D 87 (2013) 046003, arXiv:1107.2940.
+\bibitem{HC} S.~Hern\'andez-Cuenca, The holographic entropy cone for five regions, arXiv:1903.09148.
+\bibitem{JC} X.-X.~Ju, B.~Czech, Not all holographic entropy inequalities are free of area law ultraviolet divergences, arXiv:2611.21726.
+\bibitem{JZ} X.-X.~Ju, Y.~Zhao, The holographic multi-entropy cone, JHEP 09 (2026) 253, arXiv:2606.15173.
+\end{thebibliography}
+\end{document}
