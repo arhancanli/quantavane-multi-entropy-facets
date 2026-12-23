@@ -1,0 +1,12 @@
+name = "multientropy"
+version = "0.1.0"
+defaultTargets = ["QGMe"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "QGMe"
+roots = ["QGMeC1", "QGMeC2", "QGMeC3", "QGMeC4", "QGMeC5", "QGMeClasses", "QGMeDefs", "QGMeDistinct", "QGMeLift", "QGMeLiftAll", "QGMeMain", "QGMeNum", "QGMeSmall"]

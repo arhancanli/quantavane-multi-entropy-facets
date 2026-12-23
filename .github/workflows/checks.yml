@@ -1,0 +1,31 @@
+name: Checks
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        check:
+          - {name: 'certificates', run: 'verify.py all', want: 'ALL ACCEPTED'}
+          - {name: 'independent 1', run: 'independent_check.py 1', want: 'FACET'}
+          - {name: 'independent 2', run: 'independent_check.py 2', want: 'FACET'}
+          - {name: 'independent 3', run: 'independent_check.py 3', want: 'FACET'}
+          - {name: 'independent 4', run: 'independent_check.py 4', want: 'FACET'}
+          - {name: 'independent 5', run: 'independent_check.py 5', want: 'FACET'}
+          - {name: 'lift', run: 'lift7.py all', want: 'ALL RANKS 875 OF 875'}
+          - {name: 'small', run: 'small.py', want: 'ALL CHECKS PASSED'}
+    name: ${{ matrix.check.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - shell: bash
+        run: |
+          cd programs
+          python ${{ matrix.check.run }} | tee out.txt
+          grep -q '${{ matrix.check.want }}' out.txt

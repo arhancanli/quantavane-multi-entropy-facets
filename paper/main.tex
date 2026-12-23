@@ -9,7 +9,7 @@
 \newcommand{\R}{\mathbb R}\newcommand{\bell}{\mathrm{bell}}
 \title{Facets shared by the holographic entropy cone\\ and the multi-entropy cone}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.0, December 2026}
+\date{Preprint, version 1.1, 23 December 2026}
 \begin{document}
 \maketitle\sloppy
 
@@ -20,7 +20,7 @@ They conjectured that this is general: saturating an entropy facet should force 
 For $n=6$ exactly five of the eight classes of facets of the entropy cone, among them the cyclic five-party inequality, are also facets of the multi-entropy cone: the graphs that saturate them span a hyperplane,
 so no relation holds beyond the inequality itself. The proof for $n=6$ is a certificate of 201 small graphs for each class, checked in exact arithmetic. A lifting theorem, proved by hand, carries each of the
 five to all larger $n$. Formula (4.1) of Ju and Zhao, which writes an entropy facet as a positive combination of multi-entropy facets, is not contradicted: read literally it holds for every valid inequality.
-What fails is that more than one facet is needed.
+What fails is that more than one facet is needed. The five shared facets and the lifting to all larger $n$ are also proved in Lean~4.
 \end{abstract}
 
 \section{Introduction}
@@ -157,6 +157,20 @@ $I_1,\dots,I_5$ are superbalanced with at least $11$ coefficients. Every surject
 \section{Programs}
 All programs use exact integers. \texttt{verify.py} needs only the Python standard library and shares no code with the search that produced the certificates. \texttt{independent\_check.py} was written separately, without the code or the graphs of the others: the inequalities are typed in again, the graphs are its own, and the cuts are computed by another method. It finds
 rank $201$ for all five classes, and $198$, $198$, $200$ for monogamy and subadditivity. \texttt{lift7.py} tests Theorem \ref{lift} from six to seven regions with the graphs of its proof only, the purifier being split: the rank is $875=D_7-1$ for all five classes. \texttt{small.py} reproduces the cones of \cite{JZ} for $n=3$ ($4$ facets, $4$ rays) and $n=4$ ($27$ facets, $49$ rays).
+
+\section{Formal proof in Lean 4}\label{lean}
+\begin{sloppypar}
+Theorem \ref{main} is formalised in Lean~4 (version 4.35.0) with the library Mathlib. The proofs use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The names, in the name space \texttt{QGMe}, are as follows.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \texttt{I1\_holds} to \texttt{I5\_holds}: the five inequalities of Table \ref{tab} hold for all finite graphs with nonnegative real weights.
+\item \texttt{five\_shared\_facets}: for six regions each of them is a facet of $C_6$ and of $H_6$; the cone $C_6$ spans dimension $202$, and the face spans the hyperplane, of dimension $201$. \texttt{no\_other\_relation}: a linear relation that holds for all graphs that saturate $I_k$ is a multiple of $I_k=0$. \texttt{classes\_distinct}: the five classes are different.
+\item \texttt{lifted\_facets}: part (c), for every finite set of regions and every grouping into six groups. \texttt{shared\_facet\_exists}: the two cones share a facet for every $N\ge6$.
+\item \texttt{subadditivity\_not\_facet}, \texttt{monogamy\_not\_facet}: neither is a facet of $C_N$, for any grouping of any number of regions.
+\item \texttt{none\_shared}, \texttt{exactly\_five}: part (a) and the word ``exactly'' in part (b). These two have a hypothesis: the complete lists of the facets of $H_3$, $H_4$, $H_5$ and of $H_6$, which we quote from the literature and which are not proved in Lean. No other statement uses the lists.
+\end{itemize}
+A facet is defined there as a valid inequality whose face spans one dimension less than the cone. That the cones are polyhedral is not used and not proved. For the five classes the rank of $201$ graphs is certified modulo $2$ instead of modulo a large prime; between two and eight graphs in each class were exchanged for others from the same repository, so that this works. The proof of the lifting in Lean is a shorter variant of the one in Section 5: weights above the total weight of the graph replace Lemma \ref{abs}.
+Not in Lean: Lemma \ref{abs} itself, the ranks $198$, $198$, $200$ of Section 6, and the remarks on formula (4.1) of \cite{JZ}. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository of this paper.
+\end{sloppypar}
 
 \section{Earlier work and open questions}\label{open}
 \textbf{Credit.} The multi-entropy cone, its description by graphs, the multicontraction maps, the cones for $n=3,4$, the decompositions of Section \ref{low} and the question itself are due to Ju and Zhao \cite{JZ}.

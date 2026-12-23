@@ -1,0 +1,32 @@
+name: Lean proof
+on:
+  push:
+    paths: ['lean/**', '.github/workflows/lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Get Mathlib
+        run: lake update && lake exe cache get
+      - name: Build all files
+        run: lake build
+      - name: No gaps, no extra axioms
+        run: |
+          if grep -nEw 'sorry|admit|native_decide|unsafe|implemented_by' QGMe*.lean; then exit 1; fi
+          if grep -nE '^ *axiom ' QGMe*.lean; then exit 1; fi
+          lake env lean Statements.lean | tee statements.txt
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' statements.txt)" = 14
+      - name: Replay through the kernel
+        run: lake env leanchecker $(ls QGMe*.lean | sed 's/.lean$//')

@@ -1,6 +1,6 @@
 # Facets shared by the holographic entropy cone and the multi-entropy cone
 
-**Arhan Canli** (Quantavane). Preprint, December 2026: [`paper/main.pdf`](paper/main.pdf). Version 1.0. Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026: [`paper/main.pdf`](paper/main.pdf). Version 1.1. Main results proved in Lean 4. Not peer reviewed.
 
 In holography the entropies of the regions of a boundary state are areas of minimal surfaces, and they obey linear inequalities. The independent ones are the facets of the *holographic entropy cone*. Ju and Zhao
 ([arXiv 2606.15173](https://arxiv.org/abs/2606.15173)) enlarged this cone: they added a multi-entropy for every partition of the n regions (purifier included) into three or more blocks. For n = 3 and 4 they found that every facet of
@@ -20,6 +20,21 @@ six regions on is the loss of rank, that is, the statement that more than one fa
 and it will be credited.
 
 **Open.** For seven or more regions we do not know whether every facet of the entropy cone other than subadditivity and monogamy is shared.
+
+## Checked by Lean
+The theorem is formalised in Lean 4 with Mathlib, with only the three standard axioms (folder `lean`; [public build](https://github.com/arhancanli/quantavane-multi-entropy-facets/actions/workflows/lean.yml) with a replay through Lean's kernel).
+
+| Statement | Lean name | Assumes |
+|---|---|---|
+| the five inequalities hold for all graphs | `QGMe.I1_holds` to `QGMe.I5_holds` | nothing |
+| six regions: each of the five is a facet of both cones, dimensions 202 and 201 | `QGMe.five_shared_facets` | nothing |
+| when one is saturated, no other linear relation holds | `QGMe.no_other_relation` | nothing |
+| the same for every larger number of regions | `QGMe.lifted_facets`, `QGMe.shared_facet_exists` | nothing |
+| subadditivity and monogamy are never facets of the multi-entropy cone | `QGMe.subadditivity_not_facet`, `QGMe.monogamy_not_facet` | nothing |
+| three to five regions: no shared facet | `QGMe.none_shared` | the published list of facets of the entropy cone |
+| six regions: exactly these five classes | `QGMe.exactly_five` | the published list of facets of the entropy cone |
+
+What Lean cannot check is whether the definitions say what they should: see `Graph`, `S`, `multiEntropyCone`, `entropyCone` and `IsFacet` in `lean/QGMeDefs.lean`.
 
 ## Check it yourself
 `cd programs && python3 verify.py all` (standard library only, under a minute) ends with `ALL ACCEPTED`. For each of the five inequalities it proves the inequality, checks 201 small graphs that saturate it, with all multiway cuts by complete
