@@ -1,6 +1,6 @@
 # Facets shared by the holographic entropy cone and the multi-entropy cone
 
-**Arhan Canli** (Quantavane). Preprint, December 2026: [`paper/main.pdf`](paper/main.pdf). Version 1.2. Main results proved in Lean 4. Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026: [`paper/main.pdf`](paper/main.pdf). Version 1.3. Main results proved in Lean 4. Not peer reviewed.
 
 In holography the entropies of the regions of a boundary state are areas of minimal surfaces, and they obey linear inequalities. The independent ones are the facets of the *holographic entropy cone*. Ju and Zhao
 ([arXiv 2606.15173](https://arxiv.org/abs/2606.15173)) enlarged this cone: they added a multi-entropy for every partition of the n regions (purifier included) into three or more blocks. For n = 3 and 4 they found that every facet of
@@ -18,6 +18,8 @@ six regions on is the loss of rank, that is, the statement that more than one fa
 **Credit.** The cone, its description by graphs, the inequalities F4.1 and F4.3, the decompositions used for n ≤ 5 and the question are due to Ju and Zhao; F4.1 and F4.3 were found independently by Balasubramanian, Chan, Kang, Murdia and Ross
 ([arXiv 2606.00210](https://arxiv.org/abs/2606.00210)). New here are the five shared facets and the theorem that lifts them to every larger n. We found no earlier answer; the paper says what we searched and what we did not. If you know one, please open an issue
 and it will be credited.
+
+For n = 5, X.-X. Ju and E. Root have published a [database](https://github.com/CommitionerJ/Holographic-Multi-Entropy-Cone) with 73,668 certified classes of facets of the multi-entropy cone (December 2026). Version 1.3 adds this reference; nothing else has changed.
 
 **Open.** For seven or more regions we do not know whether every facet of the entropy cone other than subadditivity and monogamy is shared.
 
