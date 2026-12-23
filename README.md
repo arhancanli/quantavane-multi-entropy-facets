@@ -1,6 +1,6 @@
 # Facets shared by the holographic entropy cone and the multi-entropy cone
 
-**Arhan Canli** (Quantavane). Preprint, December 2026: [`paper/main.pdf`](paper/main.pdf). Version 1.1. Main results proved in Lean 4. Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026: [`paper/main.pdf`](paper/main.pdf). Version 1.2. Main results proved in Lean 4. Not peer reviewed.
 
 In holography the entropies of the regions of a boundary state are areas of minimal surfaces, and they obey linear inequalities. The independent ones are the facets of the *holographic entropy cone*. Ju and Zhao
 ([arXiv 2606.15173](https://arxiv.org/abs/2606.15173)) enlarged this cone: they added a multi-entropy for every partition of the n regions (purifier included) into three or more blocks. For n = 3 and 4 they found that every facet of
@@ -34,7 +34,7 @@ The theorem is formalised in Lean 4 with Mathlib, with only the three standard a
 | three to five regions: no shared facet | `QGMe.none_shared` | the published list of facets of the entropy cone |
 | six regions: exactly these five classes | `QGMe.exactly_five` | the published list of facets of the entropy cone |
 
-What Lean cannot check is whether the definitions say what they should: see `Graph`, `S`, `multiEntropyCone`, `entropyCone` and `IsFacet` in `lean/QGMeDefs.lean`.
+Not in Lean: the lists of facets of the entropy cone (assumed where the table says so), the ranks for subadditivity and monogamy, and the renaming that turns the first inequality into the cyclic one. What Lean cannot check is whether the definitions say what they should: see `Graph`, `S`, `multiEntropyCone`, `entropyCone` and `IsFacet` in `lean/QGMeDefs.lean`.
 
 ## Check it yourself
 `cd programs && python3 verify.py all` (standard library only, under a minute) ends with `ALL ACCEPTED`. For each of the five inequalities it proves the inequality, checks 201 small graphs that saturate it, with all multiway cuts by complete

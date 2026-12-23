@@ -9,7 +9,7 @@
 \newcommand{\R}{\mathbb R}\newcommand{\bell}{\mathrm{bell}}
 \title{Facets shared by the holographic entropy cone\\ and the multi-entropy cone}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.1, 23 December 2026}
+\date{Preprint, version 1.2, 23 December 2026}
 \begin{document}
 \maketitle\sloppy
 
@@ -164,12 +164,12 @@ Theorem \ref{main} is formalised in Lean~4 (version 4.35.0) with the library Mat
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item \texttt{I1\_holds} to \texttt{I5\_holds}: the five inequalities of Table \ref{tab} hold for all finite graphs with nonnegative real weights.
 \item \texttt{five\_shared\_facets}: for six regions each of them is a facet of $C_6$ and of $H_6$; the cone $C_6$ spans dimension $202$, and the face spans the hyperplane, of dimension $201$. \texttt{no\_other\_relation}: a linear relation that holds for all graphs that saturate $I_k$ is a multiple of $I_k=0$. \texttt{classes\_distinct}: the five classes are different.
-\item \texttt{lifted\_facets}: part (c), for every finite set of regions and every grouping into six groups. \texttt{shared\_facet\_exists}: the two cones share a facet for every $N\ge6$.
+\item \texttt{lifted\_facets}: part (c), for every finite set of regions and every grouping into six groups. \texttt{Good.split} and \texttt{Good.lift\_all}: the lifting theorem behind it, for every superbalanced facet with at least five coefficients on whose face no other linear relation holds. \texttt{shared\_facet\_exists}: the two cones share a facet for every $N\ge6$.
 \item \texttt{subadditivity\_not\_facet}, \texttt{monogamy\_not\_facet}: neither is a facet of $C_N$, for any grouping of any number of regions.
 \item \texttt{none\_shared}, \texttt{exactly\_five}: part (a) and the word ``exactly'' in part (b). These two have a hypothesis: the complete lists of the facets of $H_3$, $H_4$, $H_5$ and of $H_6$, which we quote from the literature and which are not proved in Lean. No other statement uses the lists.
 \end{itemize}
 A facet is defined there as a valid inequality whose face spans one dimension less than the cone. That the cones are polyhedral is not used and not proved. For the five classes the rank of $201$ graphs is certified modulo $2$ instead of modulo a large prime; between two and eight graphs in each class were exchanged for others from the same repository, so that this works. The proof of the lifting in Lean is a shorter variant of the one in Section \ref{seclift}: weights above the total weight of the graph replace Lemma \ref{abs}.
-Not in Lean: Lemma \ref{abs} itself, the ranks $198$, $198$, $200$ of Section \ref{progs}, and the remarks on formula (4.1) of \cite{JZ}. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository of this paper.
+Not in Lean: the renaming that turns $I_1$ into the cyclic inequality of \cite{BNOSSW}, Lemma \ref{abs} itself, the ranks $198$, $198$, $200$ of Section \ref{progs}, and the remarks on formula (4.1) of \cite{JZ}. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository of this paper.
 \end{sloppypar}
 
 \section{Earlier work and open questions}\label{open}

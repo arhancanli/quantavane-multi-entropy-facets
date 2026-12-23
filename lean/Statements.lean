@@ -29,3 +29,7 @@ import QGMeDistinct
 #print axioms QGMe.I3_holds
 #print axioms QGMe.I4_holds
 #print axioms QGMe.I5_holds
+#check @QGMe.Good.split
+#print axioms QGMe.Good.split
+#check @QGMe.Good.lift_all
+#print axioms QGMe.Good.lift_all

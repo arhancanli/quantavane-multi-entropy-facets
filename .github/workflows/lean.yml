@@ -27,6 +27,6 @@ jobs:
           if grep -nEw 'sorry|admit|native_decide|unsafe|implemented_by' QGMe*.lean; then exit 1; fi
           if grep -nE '^ *axiom ' QGMe*.lean; then exit 1; fi
           lake env lean Statements.lean | tee statements.txt
-          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' statements.txt)" = 14
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' statements.txt)" = 16
       - name: Replay through the kernel
         run: lake env leanchecker $(ls QGMe*.lean | sed 's/.lean$//')
